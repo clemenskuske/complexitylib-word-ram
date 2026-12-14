@@ -5,3 +5,6 @@ mathlibVersion: "db584cd6d46c92f209a44c0f1c829460d327499d"
 title: "The Lax and ComplexityLib word RAMs simulate each other"
 authors: []
 bibEntries: []
+issue:
+  repositoryId: 1320232165
+  number: 257

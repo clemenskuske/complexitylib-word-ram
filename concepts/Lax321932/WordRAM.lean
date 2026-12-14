@@ -66,7 +66,7 @@ def Fits (w v : ℕ) : Prop := v < 2 ^ w
 /-- Whether a number fits a word is decidable. -/
 instance (w v : ℕ) : Decidable (Fits w v) := inferInstanceAs (Decidable (v < 2 ^ w))
 
-/-! ## The standard basis -/
+-- ## The standard basis
 
 /-- The binary operations of the word RAM. -/
 inductive BinOp where
@@ -123,7 +123,7 @@ def StandardOp.eval (w : ℕ) : (f : StandardOp) → (Fin f.arity → ℕ) → O
   | .bin f, x => some (f.eval (x (0 : Fin 2)) (x (1 : Fin 2)))
   | .width, _ => some w
 
-/-! ## Instructions -/
+-- ## Instructions
 
 /-- The conditions on which a program branches. -/
 inductive Cond (r : ℕ) where
@@ -172,7 +172,7 @@ inductive Instr (r : ℕ) where
 counter. -/
 abbrev Program (r : ℕ) := List (Instr r)
 
-/-! ## Data and states -/
+-- ## Data and states
 
 /-- The data of a machine: register contents and memory. -/
 structure Data (r : ℕ) where
@@ -200,7 +200,7 @@ def Data.write (x : Data r) (a v : ℕ) : Data r := ⟨x.regs, Function.update x
 def Data.put (w : ℕ) (x : Data r) (i : Fin r) (v : ℕ) : Option (Data r) :=
   if Fits w v then some (x.set i v) else none
 
-/-! ## Semantics -/
+-- ## Semantics
 
 /-- Whether a condition holds of the register contents. -/
 def Cond.Holds : Cond r → Data r → Prop
@@ -264,7 +264,7 @@ exactly `n` instructions, the final `halt` included. -/
 def Executes (w : ℕ) (p : Program r) (s : State r) (v n : ℕ) : Prop :=
   ∃ t m, Runs w p s t m ∧ step w p t = .halt v ∧ n = m + 1
 
-/-! ## Inputs and list outputs -/
+-- ## Inputs and list outputs
 
 /-- The initial data on an input: all registers `0`, the input length at address `0` and
 the input entries at addresses `1, …, n`, all other memory `0`. -/

@@ -2,6 +2,6 @@ specVersion: "1"
 id: lax-321932
 leanVersion: "v4.33.0"
 mathlibVersion: "db584cd6d46c92f209a44c0f1c829460d327499d"
-title: "The ComplexityLib word RAM simulates the Lax word RAM"
+title: "The Lax and ComplexityLib word RAMs simulate each other"
 authors: []
 bibEntries: []
